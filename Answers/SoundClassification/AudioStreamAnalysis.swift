@@ -11,20 +11,27 @@ import Combine
 import AVFoundation
 
 class AudioStreamAnalysis {
+    let audioSubject: PassthroughSubject<AudioTap, AudioEngineError>
     let audioRecorder: any AudioEngineProtocol
+
     var mlModel: MLModel
     var classificationResultsSubject: PassthroughSubject<SNClassificationResult, Error>
     var resultsObserver: ClassificationResultsObserver
     var streamAnalyzer: SNAudioStreamAnalyzer
+
     var subs: Set<AnyCancellable>
 
-    init(audioRecorder: AudioEngineProtocol, mlModel: MLModel) {
-        self.audioRecorder = audioRecorder
+    init(mlModel: MLModel) {
+        let audioSubject = PassthroughSubject<AudioTap, AudioEngineError>()
+        self.audioSubject = audioSubject
+        self.audioRecorder = AudioEngine(subject: audioSubject)
+
         self.mlModel = mlModel
         let classificationResultsSubject = PassthroughSubject<SNClassificationResult, Error>()
         self.classificationResultsSubject = classificationResultsSubject
         self.resultsObserver = ClassificationResultsObserver(subject: classificationResultsSubject)
         self.streamAnalyzer = SNAudioStreamAnalyzer(format: audioRecorder.audioFormat)
+
         self.subs = []
     }
 
@@ -33,7 +40,6 @@ class AudioStreamAnalysis {
         let classifySoundRequest = try SNClassifySoundRequest(mlModel: mlModel)
         try streamAnalyzer.add(classifySoundRequest, withObserver: resultsObserver)
 
-        let audioSubject = PassthroughSubject<AudioTap, AudioEngineError>()
         audioSubject
             .sink { completion in
                 switch completion {
@@ -49,7 +55,7 @@ class AudioStreamAnalysis {
             }
             .store(in: &subs)
 
-        try audioRecorder.startRecording(subject: audioSubject)
+        try audioRecorder.startRecording()
 
         classificationResultsSubject
             .sink { completion in

@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import SoundAnalysis
+import AVFoundation
 
 @main
 struct AnswersApp: App {
@@ -13,5 +15,17 @@ struct AnswersApp: App {
         WindowGroup {
             AnswerView(viewModel: AnswerViewModel())
         }
+    }
+}
+
+class DependenciesManager {
+    let mlModel: MLModel
+    let audioStreamAnalysis: AudioStreamAnalysis
+    let answerViewModel: AnswerViewModel
+
+    init(mlModel: MLModel) {
+        self.mlModel = mlModel
+        self.audioStreamAnalysis = AudioStreamAnalysis(mlModel: mlModel)
+        self.answerViewModel = AnswerViewModel()
     }
 }

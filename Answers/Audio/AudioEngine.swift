@@ -11,7 +11,7 @@ import Combine
 
 protocol AudioEngineProtocol {
     var audioFormat: AVAudioFormat { get }
-    func startRecording(subject: PassthroughSubject<AudioTap, AudioEngineError>) throws
+    func startRecording() throws
     func stopRecording()
 }
 
@@ -124,7 +124,7 @@ class AudioEngine: AudioEngineProtocol {
     }
 
     // Inject dependencies into this function
-    public func startRecording(subject: (PassthroughSubject<AudioTap, AudioEngineError>)) throws {
+    public func startRecording() throws {
         stopRecording()
 
         do {
