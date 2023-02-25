@@ -1,17 +1,17 @@
 //
-//  ContentView.swift
+//  AnswerRootView.swift
 //  Answers
 //
-//  Created by Andrew Struck-Marcell on 2/24/23.
+//  Created by Andrew Struck-Marcell on 2/25/23.
 //
 
 import SwiftUI
 
-struct ContentView: View {
-    @State private var isRunning: Bool = false
-    
+struct AnswerView: View {
+    @ObservedObject var viewModel: AnswerViewModel
+
     var startStopAudioImg: some View {
-        Image(systemName: isRunning ? "stop.circle" : "waveform.circle")
+        Image(systemName: viewModel.startStopSystemImgName)
             .renderingMode(.template)
             .resizable()
             .foregroundColor(.blue)
@@ -21,7 +21,7 @@ struct ContentView: View {
 
     var body: some View {
             Button {
-                isRunning.toggle()
+                viewModel.handleStartStopBtnTap()
             } label: {
                 startStopAudioImg
             }
@@ -29,8 +29,8 @@ struct ContentView: View {
     }
 }
 
-struct ContentView_Previews: PreviewProvider {
+struct AnswerView_Previews: PreviewProvider {
     static var previews: some View {
-        ContentView()
+        AnswerView(viewModel: AnswerViewModel())
     }
 }

@@ -11,7 +11,7 @@ import SwiftUI
 struct AnswersApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AnswerView(viewModel: AnswerViewModel())
         }
     }
 }
