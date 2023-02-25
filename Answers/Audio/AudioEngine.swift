@@ -28,7 +28,7 @@ class AudioEngine: AudioEngineProtocol {
     private var bufferSize: AVAudioFrameCount { AVAudioFrameCount(bufferSizeInFrames) }
     var audioFormat: AVAudioFormat { audioEngine.inputNode.outputFormat(forBus: busIndex) }
 
-    var subject: (PassthroughSubject<AudioTap, AudioEngineError>)?
+    private var subject: (PassthroughSubject<AudioTap, AudioEngineError>)?
 
     func startAudioSession() throws {
         stopAudioSession()
@@ -116,14 +116,15 @@ class AudioEngine: AudioEngineProtocol {
     }
 
     // Inject dependencies into this function
-    public func startRecording(subject: (any Subject<AudioTap, AudioEngineError>)) throws {
-        self.subject = subject
+    public func startRecording(subject: (PassthroughSubject<AudioTap, AudioEngineError>)) throws {
         stopRecording()
 
         do {
             try startAudioSession()
             startListeningForAudioSessionInterruptions()
 //            try ensureMicrophoneAccess() // TODO: maybe call this before calling function?
+            
+            self.subject = subject
             audioEngine.inputNode.installTap(onBus: busIndex,
                                              bufferSize: bufferSize,
                                              format: audioFormat) { [weak subject] buffer, time in
@@ -132,7 +133,8 @@ class AudioEngine: AudioEngineProtocol {
 
             try audioEngine.start()
         } catch {
-
+            self.subject = nil
+            // TODO: handle
         }
     }
 
