@@ -18,5 +18,14 @@ class AnswerViewModel: ObservableObject {
 
     func handleStartStopBtnTap() {
         isRunning.toggle()
+        if isRunning {
+            do {
+                try self.audioAnalysis?.start()
+            } catch {
+                print("Error starting audio analysis: \(error.localizedDescription)")
+            }
+        } else {
+            self.audioAnalysis?.stop()
+        }
     }
 }

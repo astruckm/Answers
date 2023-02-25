@@ -17,6 +17,7 @@ struct AnswerView: View {
             .foregroundColor(.blue)
             .aspectRatio(contentMode: .fit)
             .frame(width: 120)
+            .animation(nil, value: viewModel.startStopSystemImgName)
     }
 
     var body: some View {

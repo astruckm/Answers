@@ -75,4 +75,9 @@ class AudioStreamAnalysis {
 
     }
 
+    func stop() {
+        audioRecorder.stopRecording()
+        streamAnalyzer.removeAllRequests()
+    }
+
 }
