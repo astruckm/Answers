@@ -11,6 +11,8 @@
 		72B41F2929A8C7B1007F29BA /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F2829A8C7B1007F29BA /* ContentView.swift */; };
 		72B41F2B29A8C7B3007F29BA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 72B41F2A29A8C7B3007F29BA /* Assets.xcassets */; };
 		72B41F2E29A8C7B3007F29BA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */; };
+		72B41F3529A8CC42007F29BA /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F3429A8CC41007F29BA /* AudioEngine.swift */; };
+		72B41F3729A8F95C007F29BA /* AudioEngineError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F3629A8F95C007F29BA /* AudioEngineError.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +21,8 @@
 		72B41F2829A8C7B1007F29BA /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		72B41F2A29A8C7B3007F29BA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		72B41F3429A8CC41007F29BA /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
+		72B41F3629A8F95C007F29BA /* AudioEngineError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngineError.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -53,6 +57,8 @@
 			children = (
 				72B41F2629A8C7B1007F29BA /* AnswersApp.swift */,
 				72B41F2829A8C7B1007F29BA /* ContentView.swift */,
+				72B41F3429A8CC41007F29BA /* AudioEngine.swift */,
+				72B41F3629A8F95C007F29BA /* AudioEngineError.swift */,
 				72B41F2A29A8C7B3007F29BA /* Assets.xcassets */,
 				72B41F2C29A8C7B3007F29BA /* Preview Content */,
 			);
@@ -137,8 +143,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				72B41F3529A8CC42007F29BA /* AudioEngine.swift in Sources */,
 				72B41F2929A8C7B1007F29BA /* ContentView.swift in Sources */,
 				72B41F2729A8C7B1007F29BA /* AnswersApp.swift in Sources */,
+				72B41F3729A8F95C007F29BA /* AudioEngineError.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -270,6 +278,7 @@
 				DEVELOPMENT_TEAM = 48535654Y7;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Answers needs access to the microphone to detect sounds in the environment";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -299,6 +308,7 @@
 				DEVELOPMENT_TEAM = 48535654Y7;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Answers needs access to the microphone to detect sounds in the environment";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
