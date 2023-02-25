@@ -10,7 +10,8 @@ import AVFoundation
 import Combine
 
 protocol AudioEngineProtocol {
-    func startRecording(subject: (any Subject<AudioTap, AudioEngineError>)) throws
+    var audioFormat: AVAudioFormat { get }
+    func startRecording(subject: PassthroughSubject<AudioTap, AudioEngineError>) throws
     func stopRecording()
 }
 
@@ -18,19 +19,26 @@ typealias AudioTap = (buffer: AVAudioPCMBuffer, time: AVAudioTime)
 
 // The entry point for audio recording and playback
 class AudioEngine: AudioEngineProtocol {
-    public let shared = AudioEngine()
-    let session = AVAudioSession.sharedInstance()
-
-    let audioEngine = AVAudioEngine()
+    private let session = AVAudioSession.sharedInstance()
+    var audioEngine: AVAudioEngine?
     let busIndex = AVAudioNodeBus(0)
+    private let bufferSizeInFrames: UInt32
+    var bufferSize: AVAudioFrameCount { AVAudioFrameCount(bufferSizeInFrames) }
+    var audioFormat: AVAudioFormat
 
-    private let bufferSizeInFrames: UInt32 = 4096
-    private var bufferSize: AVAudioFrameCount { AVAudioFrameCount(bufferSizeInFrames) }
-    var audioFormat: AVAudioFormat { audioEngine.inputNode.outputFormat(forBus: busIndex) }
+    private var subject: (PassthroughSubject<AudioTap, AudioEngineError>)
 
-    private var subject: (PassthroughSubject<AudioTap, AudioEngineError>)?
+    init(subject: PassthroughSubject<AudioTap, AudioEngineError>,
+         audioEngine: AVAudioEngine = AVAudioEngine(),
+         bufferSizeInFrames: UInt32 = 4096) {
+        self.audioEngine = audioEngine
+        self.bufferSizeInFrames = bufferSizeInFrames
+        self.audioFormat = audioEngine.inputNode.outputFormat(forBus: self.busIndex)
 
-    func startAudioSession() throws {
+        self.subject = subject
+    }
+
+    private func startAudioSession() throws {
         stopAudioSession()
         do {
             try session.setCategory(.playAndRecord,
@@ -43,7 +51,7 @@ class AudioEngine: AudioEngineProtocol {
         }
     }
 
-    func stopAudioSession() {
+    private func stopAudioSession() {
         do {
             try session.setActive(false)
         } catch {
@@ -109,7 +117,7 @@ class AudioEngine: AudioEngineProtocol {
     private func handleAudioSessionInterruption(_ notification: Notification) {
         let errorStr = notification.description
         let error = AudioEngineError.audioStreamInterrupted(errorStr)
-        subject?.send(completion: .failure(error))
+        subject.send(completion: .failure(error))
 
         stopRecording()
         stopListeningForAudioSessionInterruptions()
@@ -123,24 +131,25 @@ class AudioEngine: AudioEngineProtocol {
             try startAudioSession()
             startListeningForAudioSessionInterruptions()
 //            try ensureMicrophoneAccess() // TODO: maybe call this before calling function?
-            
-            self.subject = subject
-            audioEngine.inputNode.installTap(onBus: busIndex,
+
+            audioEngine = AVAudioEngine()
+            audioEngine?.inputNode.installTap(onBus: busIndex,
                                              bufferSize: bufferSize,
                                              format: audioFormat) { [weak subject] buffer, time in
                 subject?.send((buffer, time))
             }
 
-            try audioEngine.start()
+            try audioEngine?.start()
         } catch {
-            self.subject = nil
+//            self.subject = nil
             // TODO: handle
         }
     }
 
     func stopRecording() {
-        audioEngine.stop()
-        audioEngine.inputNode.removeTap(onBus: busIndex)
+        audioEngine?.stop()
+        audioEngine?.inputNode.removeTap(onBus: busIndex)
+        audioEngine = nil
         // TODO: set audioEngine to nil, and maybe busIndex too?
         stopAudioSession()
 
