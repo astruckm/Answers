@@ -1,0 +1,70 @@
+//
+//  AudioStreamAnalysis.swift
+//  Answers
+//
+//  Created by Andrew Struck-Marcell on 2/25/23.
+//
+
+import Foundation
+import SoundAnalysis
+import Combine
+import AVFoundation
+
+class AudioStreamAnalysis {
+    let audioRecorder: any AudioEngineProtocol
+    var mlModel: MLModel
+    var classificationResultsSubject: PassthroughSubject<SNClassificationResult, Error>
+    var resultsObserver: ClassificationResultsObserver
+    var streamAnalyzer: SNAudioStreamAnalyzer
+    var subs: Set<AnyCancellable>
+
+    init(audioRecorder: AudioEngineProtocol, mlModel: MLModel) {
+        self.audioRecorder = audioRecorder
+        self.mlModel = mlModel
+        let classificationResultsSubject = PassthroughSubject<SNClassificationResult, Error>()
+        self.classificationResultsSubject = classificationResultsSubject
+        self.resultsObserver = ClassificationResultsObserver(subject: classificationResultsSubject)
+        self.streamAnalyzer = SNAudioStreamAnalyzer(format: audioRecorder.audioFormat)
+        self.subs = []
+    }
+
+    // TODO: clean up with helpers and add error handling
+    func start() throws {
+        let classifySoundRequest = try SNClassifySoundRequest(mlModel: mlModel)
+        let audioSubject = PassthroughSubject<AudioTap, AudioEngineError>()
+        audioSubject
+            .sink { completion in
+                switch completion {
+                case .finished:
+                    print("audio recording completed at: \(Date().description)")
+                case .failure(let audioErr):
+                    print("audio recording failure error: \(audioErr.localizedDescription)")
+                }
+            } receiveValue: { [weak streamAnalyzer] buffer, time in
+                CustomDispatchQueues.soundAnalysis.async {
+                    streamAnalyzer?.analyze(buffer, atAudioFramePosition: time.sampleTime)
+                }
+            }
+            .store(in: &subs)
+
+        try audioRecorder.startRecording(subject: audioSubject)
+
+        classificationResultsSubject
+            .sink { completion in
+                switch completion {
+                case .finished:
+                    print("Classification completed at: \(Date().description)")
+                case .failure(let audioErr):
+                    print("Classification failure error: \(audioErr.localizedDescription)")
+                }
+            } receiveValue: { result in
+                print("result: \(result.classifications)")
+                let start = result.timeRange.start.seconds
+                let duration = result.timeRange.duration.seconds
+                result.classifications.forEach { print("classification ID: \($0.identifier), confidence: \($0.confidence)") }
+            }
+            .store(in: &subs)
+
+    }
+
+}

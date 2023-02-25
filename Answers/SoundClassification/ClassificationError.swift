@@ -1,5 +1,5 @@
 //
-//  SoundClassificationError.swift
+//  ClassificationError.swift
 //  Answers
 //
 //  Created by Andrew Struck-Marcell on 2/25/23.
@@ -8,7 +8,7 @@
 import Foundation
 import SoundAnalysis
 
-enum SoundClassificationError: LocalizedError {
+enum ClassificationError: LocalizedError {
     case requestFailed(request: SNRequest?, error: Error)
 
     var errorDescription: String? {

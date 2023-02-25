@@ -6,3 +6,7 @@
 //
 
 import Foundation
+
+class CustomDispatchQueues {
+    static let soundAnalysis = DispatchQueue(label: "com.asm.answers.soundAnalysisQueue")
+}

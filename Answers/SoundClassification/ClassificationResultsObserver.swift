@@ -1,5 +1,5 @@
 //
-//  ClassificationResultsSubject.swift
+//  ClassificationResultsObserver.swift
 //  Answers
 //
 //  Created by Andrew Struck-Marcell on 2/25/23.
@@ -14,7 +14,7 @@ import SoundAnalysis
 /// Sound Analysis emits classification outcomes to observer objects. When classification completes, an
 /// observer receives termination messages that indicate the reason. A subscriber receives a stream of
 /// results and a termination message with an error, if necessary.
-class ClassificationResultsSubject: NSObject, SNResultsObserving {
+class ClassificationResultsObserver: NSObject, SNResultsObserving {
     private let subject: PassthroughSubject<SNClassificationResult, Error>
 
     init(subject: PassthroughSubject<SNClassificationResult, Error>) {
@@ -23,7 +23,7 @@ class ClassificationResultsSubject: NSObject, SNResultsObserving {
 
     func request(_ request: SNRequest,
                  didFailWithError error: Error) {
-        let scError = SoundClassificationError.requestFailed(request: request, error: error)
+        let scError = ClassificationError.requestFailed(request: request, error: error)
         subject.send(completion: .failure(scError))
     }
 
