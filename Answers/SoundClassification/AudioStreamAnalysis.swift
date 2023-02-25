@@ -31,6 +31,8 @@ class AudioStreamAnalysis {
     // TODO: clean up with helpers and add error handling
     func start() throws {
         let classifySoundRequest = try SNClassifySoundRequest(mlModel: mlModel)
+        try streamAnalyzer.add(classifySoundRequest, withObserver: resultsObserver)
+
         let audioSubject = PassthroughSubject<AudioTap, AudioEngineError>()
         audioSubject
             .sink { completion in
@@ -58,9 +60,9 @@ class AudioStreamAnalysis {
                     print("Classification failure error: \(audioErr.localizedDescription)")
                 }
             } receiveValue: { result in
-                print("result: \(result.classifications)")
                 let start = result.timeRange.start.seconds
                 let duration = result.timeRange.duration.seconds
+                print("result start: \(start), duration: \(duration)")
                 result.classifications.forEach { print("classification ID: \($0.identifier), confidence: \($0.confidence)") }
             }
             .store(in: &subs)
