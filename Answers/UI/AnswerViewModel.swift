@@ -10,6 +10,11 @@ import Foundation
 class AnswerViewModel: ObservableObject {
     @Published var isRunning: Bool = false
     var startStopSystemImgName: String { isRunning ? "stop.circle" : "waveform.circle" }
+    let audioAnalysis: AudioStreamAnalysis?
+
+    init(audioAnalysis: AudioStreamAnalysis? = nil) {
+        self.audioAnalysis = audioAnalysis
+    }
 
     func handleStartStopBtnTap() {
         isRunning.toggle()

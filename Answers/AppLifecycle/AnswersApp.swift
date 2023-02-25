@@ -7,13 +7,16 @@
 
 import SwiftUI
 import SoundAnalysis
+import CoreML
 import AVFoundation
 
 @main
 struct AnswersApp: App {
+    let dependenciesManager = DependenciesManager()
+
     var body: some Scene {
         WindowGroup {
-            AnswerView(viewModel: AnswerViewModel())
+            AnswerView(viewModel: dependenciesManager.answerViewModel)
         }
     }
 }
@@ -23,9 +26,10 @@ class DependenciesManager {
     let audioStreamAnalysis: AudioStreamAnalysis
     let answerViewModel: AnswerViewModel
 
-    init(mlModel: MLModel) {
-        self.mlModel = mlModel
+    init() {
+        let recognizer = try! UguisuRecognizer()
+        self.mlModel = recognizer.model
         self.audioStreamAnalysis = AudioStreamAnalysis(mlModel: mlModel)
-        self.answerViewModel = AnswerViewModel()
+        self.answerViewModel = AnswerViewModel(audioAnalysis: audioStreamAnalysis)
     }
 }
