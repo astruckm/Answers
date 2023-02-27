@@ -9,6 +9,7 @@ import SwiftUI
 import SoundAnalysis
 import CoreML
 import AVFoundation
+import Combine
 
 @main
 struct AnswersApp: App {
@@ -29,7 +30,7 @@ class DependenciesManager {
     init() {
         let recognizer = try! UguisuRecognizer()
         self.mlModel = recognizer.model
-        self.audioStreamAnalysis = AudioStreamAnalysis(mlModel: mlModel)
+        self.audioStreamAnalysis = AudioStreamAnalysis(mlModel: mlModel, classificationResultsSubject: PassthroughSubject<SNClassificationResult, Error>())
         self.answerViewModel = AnswerViewModel(audioAnalysis: audioStreamAnalysis)
     }
 }

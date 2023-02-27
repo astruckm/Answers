@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		728A1F7A29AB49A60087F2F9 /* ClassificationWindowData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728A1F7929AB49A60087F2F9 /* ClassificationWindowData.swift */; };
+		728A1F7C29AB76A30087F2F9 /* ClassificationResultsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728A1F7B29AB76A30087F2F9 /* ClassificationResultsManager.swift */; };
 		7292BD7E29A99B550020A324 /* ClassificationResultsObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7292BD7D29A99B550020A324 /* ClassificationResultsObserver.swift */; };
 		7292BD8429A9A1290020A324 /* ClassificationError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7292BD8329A9A1290020A324 /* ClassificationError.swift */; };
 		7292BD8729A9AC960020A324 /* CustomDispatchQueues.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7292BD8629A9AC960020A324 /* CustomDispatchQueues.swift */; };
@@ -24,6 +25,7 @@
 
 /* Begin PBXFileReference section */
 		728A1F7929AB49A60087F2F9 /* ClassificationWindowData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassificationWindowData.swift; sourceTree = "<group>"; };
+		728A1F7B29AB76A30087F2F9 /* ClassificationResultsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassificationResultsManager.swift; sourceTree = "<group>"; };
 		7292BD7D29A99B550020A324 /* ClassificationResultsObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassificationResultsObserver.swift; sourceTree = "<group>"; };
 		7292BD8329A9A1290020A324 /* ClassificationError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassificationError.swift; sourceTree = "<group>"; };
 		7292BD8629A9AC960020A324 /* CustomDispatchQueues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomDispatchQueues.swift; sourceTree = "<group>"; };
@@ -80,6 +82,7 @@
 			isa = PBXGroup;
 			children = (
 				7292BD8829A9F8B70020A324 /* AudioStreamAnalysis.swift */,
+				728A1F7B29AB76A30087F2F9 /* ClassificationResultsManager.swift */,
 				7292BD7D29A99B550020A324 /* ClassificationResultsObserver.swift */,
 				7292BD8329A9A1290020A324 /* ClassificationError.swift */,
 				728A1F7929AB49A60087F2F9 /* ClassificationWindowData.swift */,
@@ -218,6 +221,7 @@
 				7292BD8729A9AC960020A324 /* CustomDispatchQueues.swift in Sources */,
 				7292BD9029AA339D0020A324 /* UguisuRecognizer.mlmodel in Sources */,
 				7292BD7E29A99B550020A324 /* ClassificationResultsObserver.swift in Sources */,
+				728A1F7C29AB76A30087F2F9 /* ClassificationResultsManager.swift in Sources */,
 				72B41F2729A8C7B1007F29BA /* AnswersApp.swift in Sources */,
 				7292BD8B29AA2BD40020A324 /* AnswerRootView.swift in Sources */,
 				7292BD8929A9F8B70020A324 /* AudioStreamAnalysis.swift in Sources */,
