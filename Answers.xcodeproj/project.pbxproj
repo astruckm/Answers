@@ -21,9 +21,18 @@
 		72B41F2E29A8C7B3007F29BA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */; };
 		72B41F3529A8CC42007F29BA /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F3429A8CC41007F29BA /* AudioEngine.swift */; };
 		72B41F3729A8F95C007F29BA /* AudioEngineError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F3629A8F95C007F29BA /* AudioEngineError.swift */; };
+		72FF44FD29ACA46800E6987B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 72FF44FC29ACA46800E6987B /* GoogleService-Info.plist */; };
+		72FF450029ACCF8F00E6987B /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF44FF29ACCF8F00E6987B /* FirebaseCrashlytics */; };
+		72FF450229ACCF8F00E6987B /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF450129ACCF8F00E6987B /* FirebaseDatabase */; };
+		72FF450429ACCF8F00E6987B /* FirebaseDatabaseSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF450329ACCF8F00E6987B /* FirebaseDatabaseSwift */; };
+		72FF450629ACCF8F00E6987B /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF450529ACCF8F00E6987B /* FirebaseFirestore */; };
+		72FF450829ACCF8F00E6987B /* FirebaseFirestoreSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF450729ACCF8F00E6987B /* FirebaseFirestoreSwift */; };
+		72FF450A29ACD05800E6987B /* AnswersAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72FF450929ACD05800E6987B /* AnswersAppDelegate.swift */; };
+		72FF450C29ACD30E00E6987B /* DependenciesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72FF450B29ACD30E00E6987B /* DependenciesManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		7229D4EE29AE12DC006FF768 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		728A1F7929AB49A60087F2F9 /* ClassificationWindowData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassificationWindowData.swift; sourceTree = "<group>"; };
 		728A1F7B29AB76A30087F2F9 /* ClassificationResultsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassificationResultsManager.swift; sourceTree = "<group>"; };
 		7292BD7D29A99B550020A324 /* ClassificationResultsObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassificationResultsObserver.swift; sourceTree = "<group>"; };
@@ -39,6 +48,9 @@
 		72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		72B41F3429A8CC41007F29BA /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
 		72B41F3629A8F95C007F29BA /* AudioEngineError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngineError.swift; sourceTree = "<group>"; };
+		72FF44FC29ACA46800E6987B /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		72FF450929ACD05800E6987B /* AnswersAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswersAppDelegate.swift; sourceTree = "<group>"; };
+		72FF450B29ACD30E00E6987B /* DependenciesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DependenciesManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -46,6 +58,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				72FF450829ACCF8F00E6987B /* FirebaseFirestoreSwift in Frameworks */,
+				72FF450429ACCF8F00E6987B /* FirebaseDatabaseSwift in Frameworks */,
+				72FF450629ACCF8F00E6987B /* FirebaseFirestore in Frameworks */,
+				72FF450229ACCF8F00E6987B /* FirebaseDatabase in Frameworks */,
+				72FF450029ACCF8F00E6987B /* FirebaseCrashlytics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -74,6 +91,8 @@
 			isa = PBXGroup;
 			children = (
 				72B41F2629A8C7B1007F29BA /* AnswersApp.swift */,
+				72FF450929ACD05800E6987B /* AnswersAppDelegate.swift */,
+				72FF450B29ACD30E00E6987B /* DependenciesManager.swift */,
 			);
 			path = AppLifecycle;
 			sourceTree = "<group>";
@@ -132,6 +151,7 @@
 				7292BD8229A99F310020A324 /* SoundClassification */,
 				7292BD8529A9AA590020A324 /* Common */,
 				7292BD8E29AA33260020A324 /* Resources */,
+				72FF44FB29ACA44A00E6987B /* Support */,
 				72B41F2C29A8C7B3007F29BA /* Preview Content */,
 			);
 			path = Answers;
@@ -143,6 +163,15 @@
 				72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		72FF44FB29ACA44A00E6987B /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				7229D4EE29AE12DC006FF768 /* Info.plist */,
+				72FF44FC29ACA46800E6987B /* GoogleService-Info.plist */,
+			);
+			path = Support;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -161,6 +190,13 @@
 			dependencies = (
 			);
 			name = Answers;
+			packageProductDependencies = (
+				72FF44FF29ACCF8F00E6987B /* FirebaseCrashlytics */,
+				72FF450129ACCF8F00E6987B /* FirebaseDatabase */,
+				72FF450329ACCF8F00E6987B /* FirebaseDatabaseSwift */,
+				72FF450529ACCF8F00E6987B /* FirebaseFirestore */,
+				72FF450729ACCF8F00E6987B /* FirebaseFirestoreSwift */,
+			);
 			productName = Answers;
 			productReference = 72B41F2329A8C7B1007F29BA /* Answers.app */;
 			productType = "com.apple.product-type.application";
@@ -189,6 +225,9 @@
 				Base,
 			);
 			mainGroup = 72B41F1A29A8C7B0007F29BA;
+			packageReferences = (
+				72FF44FE29ACCF8F00E6987B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			productRefGroup = 72B41F2429A8C7B1007F29BA /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -205,6 +244,7 @@
 			files = (
 				72B41F2E29A8C7B3007F29BA /* Preview Assets.xcassets in Resources */,
 				72B41F2B29A8C7B3007F29BA /* Assets.xcassets in Resources */,
+				72FF44FD29ACA46800E6987B /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -216,12 +256,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				72B41F3529A8CC42007F29BA /* AudioEngine.swift in Sources */,
+				72FF450A29ACD05800E6987B /* AnswersAppDelegate.swift in Sources */,
 				7292BD8D29AA2C3E0020A324 /* AnswerViewModel.swift in Sources */,
 				7292BD8429A9A1290020A324 /* ClassificationError.swift in Sources */,
 				7292BD8729A9AC960020A324 /* CustomDispatchQueues.swift in Sources */,
 				7292BD9029AA339D0020A324 /* UguisuRecognizer.mlmodel in Sources */,
 				7292BD7E29A99B550020A324 /* ClassificationResultsObserver.swift in Sources */,
 				728A1F7C29AB76A30087F2F9 /* ClassificationResultsManager.swift in Sources */,
+				72FF450C29ACD30E00E6987B /* DependenciesManager.swift in Sources */,
 				72B41F2729A8C7B1007F29BA /* AnswersApp.swift in Sources */,
 				7292BD8B29AA2BD40020A324 /* AnswerRootView.swift in Sources */,
 				7292BD8929A9F8B70020A324 /* AudioStreamAnalysis.swift in Sources */,
@@ -358,6 +400,7 @@
 				DEVELOPMENT_TEAM = 48535654Y7;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Answers/Support/Info.plist;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Answers needs access to the microphone to detect sounds in the environment";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -388,6 +431,7 @@
 				DEVELOPMENT_TEAM = 48535654Y7;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Answers/Support/Info.plist;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Answers needs access to the microphone to detect sounds in the environment";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -429,6 +473,45 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		72FF44FE29ACCF8F00E6987B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		72FF44FF29ACCF8F00E6987B /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72FF44FE29ACCF8F00E6987B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		72FF450129ACCF8F00E6987B /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72FF44FE29ACCF8F00E6987B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
+		};
+		72FF450329ACCF8F00E6987B /* FirebaseDatabaseSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72FF44FE29ACCF8F00E6987B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabaseSwift;
+		};
+		72FF450529ACCF8F00E6987B /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72FF44FE29ACCF8F00E6987B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		72FF450729ACCF8F00E6987B /* FirebaseFirestoreSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72FF44FE29ACCF8F00E6987B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestoreSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 72B41F1B29A8C7B0007F29BA /* Project object */;
 }
