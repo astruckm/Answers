@@ -10,8 +10,7 @@ import SoundAnalysis
 import CoreML
 import AVFoundation
 import Combine
-import FirebaseCore
-import FirebaseFirestore
+import Firebase
 
 /// Composition Root
 class DependenciesManager {

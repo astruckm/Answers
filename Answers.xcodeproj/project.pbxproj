@@ -21,6 +21,7 @@
 		72B41F2E29A8C7B3007F29BA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */; };
 		72B41F3529A8CC42007F29BA /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F3429A8CC41007F29BA /* AudioEngine.swift */; };
 		72B41F3729A8F95C007F29BA /* AudioEngineError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F3629A8F95C007F29BA /* AudioEngineError.swift */; };
+		72F30B5229AF74FF00C22AD6 /* FirestoreController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72F30B5129AF74FF00C22AD6 /* FirestoreController.swift */; };
 		72FF44FD29ACA46800E6987B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 72FF44FC29ACA46800E6987B /* GoogleService-Info.plist */; };
 		72FF450029ACCF8F00E6987B /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF44FF29ACCF8F00E6987B /* FirebaseCrashlytics */; };
 		72FF450229ACCF8F00E6987B /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF450129ACCF8F00E6987B /* FirebaseDatabase */; };
@@ -48,6 +49,7 @@
 		72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		72B41F3429A8CC41007F29BA /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
 		72B41F3629A8F95C007F29BA /* AudioEngineError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngineError.swift; sourceTree = "<group>"; };
+		72F30B5129AF74FF00C22AD6 /* FirestoreController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreController.swift; sourceTree = "<group>"; };
 		72FF44FC29ACA46800E6987B /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		72FF450929ACD05800E6987B /* AnswersAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswersAppDelegate.swift; sourceTree = "<group>"; };
 		72FF450B29ACD30E00E6987B /* DependenciesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DependenciesManager.swift; sourceTree = "<group>"; };
@@ -149,6 +151,7 @@
 				7292BD8029A99F130020A324 /* UI */,
 				7292BD7F29A99F090020A324 /* Audio */,
 				7292BD8229A99F310020A324 /* SoundClassification */,
+				72F30B5029AF749000C22AD6 /* FirebaseService */,
 				7292BD8529A9AA590020A324 /* Common */,
 				7292BD8E29AA33260020A324 /* Resources */,
 				72FF44FB29ACA44A00E6987B /* Support */,
@@ -163,6 +166,14 @@
 				72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		72F30B5029AF749000C22AD6 /* FirebaseService */ = {
+			isa = PBXGroup;
+			children = (
+				72F30B5129AF74FF00C22AD6 /* FirestoreController.swift */,
+			);
+			path = FirebaseService;
 			sourceTree = "<group>";
 		};
 		72FF44FB29ACA44A00E6987B /* Support */ = {
@@ -255,6 +266,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				72F30B5229AF74FF00C22AD6 /* FirestoreController.swift in Sources */,
 				72B41F3529A8CC42007F29BA /* AudioEngine.swift in Sources */,
 				72FF450A29ACD05800E6987B /* AnswersAppDelegate.swift in Sources */,
 				7292BD8D29AA2C3E0020A324 /* AnswerViewModel.swift in Sources */,
