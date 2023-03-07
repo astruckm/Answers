@@ -1,5 +1,5 @@
 //
-//  AudioBufferRingBuffer.swift
+//  AudioTapBuffer.swift
 //  Answers
 //
 //  Created by Andrew Struck-Marcell on 3/7/23.
@@ -8,7 +8,9 @@
 import Foundation
 import AVFoundation
 
-class AudioBufferRingBuffer {
+class AudioTapBuffer: RingBuffer {
+    typealias Element = AudioTap
+
     let totalAudioTimeCanStore: TimeInterval
     let bufferDuration: TimeInterval
     var backingArray: [AudioTap?]
