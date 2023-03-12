@@ -9,17 +9,6 @@ import Foundation
 import AVFoundation
 import Combine
 
-protocol AudioEngineProtocol {
-    var bufferSize: AVAudioFrameCount { get }
-    var audioFormat: AVAudioFormat { get }
-    var recordedAudioFile1: AVAudioFile? { get set }
-    var recordedAudioFile2: AVAudioFile? { get set }
-    func startRecording() throws
-    func stopRecording()
-}
-
-typealias AudioTap = (buffer: AVAudioPCMBuffer, time: AVAudioTime)
-
 class AudioEngine: AudioEngineProtocol {
     private let session = AVAudioSession.sharedInstance()
     var audioEngine: AVAudioEngine?

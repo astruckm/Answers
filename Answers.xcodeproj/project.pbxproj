@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		7240201829B72B7E002DAEAC /* AudioTapBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7240201729B72B7E002DAEAC /* AudioTapBuffer.swift */; };
-		7240201A29B740A1002DAEAC /* AudioRecordingSubject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7240201929B740A1002DAEAC /* AudioRecordingSubject.swift */; };
 		7240201C29B75862002DAEAC /* CommonTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7240201B29B75862002DAEAC /* CommonTypes.swift */; };
 		7279BDE029BB4B2500FA9610 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 7279BDDF29BB4B2500FA9610 /* FirebaseStorage */; };
 		728A1F7A29AB49A60087F2F9 /* ClassificationWindowData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728A1F7929AB49A60087F2F9 /* ClassificationWindowData.swift */; };
@@ -25,6 +23,7 @@
 		72B41F2E29A8C7B3007F29BA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */; };
 		72B41F3529A8CC42007F29BA /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F3429A8CC41007F29BA /* AudioEngine.swift */; };
 		72B41F3729A8F95C007F29BA /* AudioEngineError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F3629A8F95C007F29BA /* AudioEngineError.swift */; };
+		72D12CA229BDAC03000C12F7 /* AudioTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D12CA129BDAC03000C12F7 /* AudioTypes.swift */; };
 		72F30B5229AF74FF00C22AD6 /* FirebaseController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72F30B5129AF74FF00C22AD6 /* FirebaseController.swift */; };
 		72FF44FD29ACA46800E6987B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 72FF44FC29ACA46800E6987B /* GoogleService-Info.plist */; };
 		72FF450029ACCF8F00E6987B /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF44FF29ACCF8F00E6987B /* FirebaseCrashlytics */; };
@@ -38,8 +37,6 @@
 
 /* Begin PBXFileReference section */
 		7229D4EE29AE12DC006FF768 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		7240201729B72B7E002DAEAC /* AudioTapBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioTapBuffer.swift; sourceTree = "<group>"; };
-		7240201929B740A1002DAEAC /* AudioRecordingSubject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecordingSubject.swift; sourceTree = "<group>"; };
 		7240201B29B75862002DAEAC /* CommonTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonTypes.swift; sourceTree = "<group>"; };
 		728A1F7929AB49A60087F2F9 /* ClassificationWindowData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassificationWindowData.swift; sourceTree = "<group>"; };
 		728A1F7B29AB76A30087F2F9 /* ClassificationResultsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassificationResultsManager.swift; sourceTree = "<group>"; };
@@ -56,6 +53,7 @@
 		72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		72B41F3429A8CC41007F29BA /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
 		72B41F3629A8F95C007F29BA /* AudioEngineError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngineError.swift; sourceTree = "<group>"; };
+		72D12CA129BDAC03000C12F7 /* AudioTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioTypes.swift; sourceTree = "<group>"; };
 		72F30B5129AF74FF00C22AD6 /* FirebaseController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseController.swift; sourceTree = "<group>"; };
 		72FF44FC29ACA46800E6987B /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		72FF450929ACD05800E6987B /* AnswersAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswersAppDelegate.swift; sourceTree = "<group>"; };
@@ -89,10 +87,9 @@
 		7292BD7F29A99F090020A324 /* Audio */ = {
 			isa = PBXGroup;
 			children = (
-				7240201729B72B7E002DAEAC /* AudioTapBuffer.swift */,
 				72B41F3429A8CC41007F29BA /* AudioEngine.swift */,
 				72B41F3629A8F95C007F29BA /* AudioEngineError.swift */,
-				7240201929B740A1002DAEAC /* AudioRecordingSubject.swift */,
+				72D12CA129BDAC03000C12F7 /* AudioTypes.swift */,
 			);
 			path = Audio;
 			sourceTree = "<group>";
@@ -298,10 +295,9 @@
 				72FF450C29ACD30E00E6987B /* DependenciesManager.swift in Sources */,
 				72B41F2729A8C7B1007F29BA /* AnswersApp.swift in Sources */,
 				7292BD8B29AA2BD40020A324 /* AnswerRootView.swift in Sources */,
-				7240201829B72B7E002DAEAC /* AudioTapBuffer.swift in Sources */,
-				7240201A29B740A1002DAEAC /* AudioRecordingSubject.swift in Sources */,
 				7240201C29B75862002DAEAC /* CommonTypes.swift in Sources */,
 				7292BD8929A9F8B70020A324 /* AudioStreamAnalysis.swift in Sources */,
+				72D12CA229BDAC03000C12F7 /* AudioTypes.swift in Sources */,
 				72B41F3729A8F95C007F29BA /* AudioEngineError.swift in Sources */,
 				728A1F7A29AB49A60087F2F9 /* ClassificationWindowData.swift in Sources */,
 			);
