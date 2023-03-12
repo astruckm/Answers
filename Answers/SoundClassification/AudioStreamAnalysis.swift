@@ -25,8 +25,7 @@ class AudioStreamAnalysis {
 
     init(mlModel: MLModel,
          classificationResultsSubject: PassthroughSubject<SNClassificationResult, Error>) {
-        let audioSubject = PassthroughSubject<AudioTap, AudioEngineError>()
-        self.audioSubject = audioSubject
+        self.audioSubject = PassthroughSubject<AudioTap, AudioEngineError>()
         self.audioRecorder = AudioEngine(subject: audioSubject)
 
         self.mlModel = mlModel
@@ -56,6 +55,7 @@ class AudioStreamAnalysis {
         try audioRecorder.startRecording()
 
         audioSubject
+            .receive(on: CustomDispatchQueues.soundAnalysis)
             .sink { completion in
                 switch completion {
                 case .finished:
@@ -64,9 +64,7 @@ class AudioStreamAnalysis {
                     print("audio recording failure error: \(audioErr.localizedDescription)")
                 }
             } receiveValue: { [weak streamAnalyzer] buffer, time in
-                CustomDispatchQueues.soundAnalysis.async {
-                    streamAnalyzer?.analyze(buffer, atAudioFramePosition: time.sampleTime)
-                }
+                streamAnalyzer?.analyze(buffer, atAudioFramePosition: time.sampleTime)
             }
             .store(in: &subs)
     }
