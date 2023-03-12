@@ -10,7 +10,10 @@ import AVFoundation
 import Combine
 
 protocol AudioEngineProtocol {
+    var bufferSize: AVAudioFrameCount { get }
     var audioFormat: AVAudioFormat { get }
+    var recordedAudioFile1: AVAudioFile? { get set }
+    var recordedAudioFile2: AVAudioFile? { get set }
     func startRecording() throws
     func stopRecording()
 }
@@ -22,17 +25,25 @@ class AudioEngine: AudioEngineProtocol {
     private let session = AVAudioSession.sharedInstance()
     var audioEngine: AVAudioEngine?
     let busIndex = AVAudioNodeBus(0)
-    private let bufferSizeInFrames: UInt32
-    var bufferSize: AVAudioFrameCount { AVAudioFrameCount(bufferSizeInFrames) }
+    let bufferSize: AVAudioFrameCount
     var audioFormat: AVAudioFormat
+    var recordedAudioFile1: AVAudioFile?
+    var recordedAudioFile2: AVAudioFile?
+    let maxAudioFileLengthInSeconds: TimeInterval = 10
+    var numBuffersInMaxAudioFileLength: Int {
+        // Probably around 6 buffers / second (8192 size in 48k sample rate)
+        let buffersPerSecond = Int((audioFormat.sampleRate / Double(bufferSize)).rounded())
+        return buffersPerSecond * Int(maxAudioFileLengthInSeconds)
+    }
+    private var numBuffersRecorded: Int = 0
 
-    private var subject: (PassthroughSubject<AudioTap, AudioEngineError>)
+    private var subject: (AudioRecordingSubject<AudioTap, AudioEngineError>)
 
-    init(subject: PassthroughSubject<AudioTap, AudioEngineError>,
+    init(subject: AudioRecordingSubject<AudioTap, AudioEngineError>,
          audioEngine: AVAudioEngine = AVAudioEngine(),
-         bufferSizeInFrames: UInt32 = 4096) {
+         bufferSizeInFrames: UInt32 = 8192) {
         self.audioEngine = audioEngine
-        self.bufferSizeInFrames = bufferSizeInFrames
+        self.bufferSize = AVAudioFrameCount(bufferSizeInFrames)
         self.audioFormat = audioEngine.inputNode.outputFormat(forBus: self.busIndex)
 
         self.subject = subject
@@ -42,8 +53,8 @@ class AudioEngine: AudioEngineProtocol {
         stopAudioSession()
         do {
             try session.setCategory(.playAndRecord,
-                                mode: .default,
-                                options: [.allowAirPlay, .allowBluetooth, .allowBluetoothA2DP])
+                                    mode: .default,
+                                    options: [.allowAirPlay, .allowBluetooth, .allowBluetoothA2DP])
             try session.setActive(true)
         } catch {
             stopAudioSession()
@@ -63,10 +74,10 @@ class AudioEngine: AudioEngineProtocol {
         // TODO: move all this into a separate UserPermissions or something struct
         switch AVCaptureDevice.authorizationStatus(for: .audio) {
         case .notDetermined:
-                let wasGranted = await AVCaptureDevice.requestAccess(for: .audio)
-                if !wasGranted {
-                    // TODO: same flow as .denied
-                }
+            let wasGranted = await AVCaptureDevice.requestAccess(for: .audio)
+            if !wasGranted {
+                // TODO: same flow as .denied
+            }
             return wasGranted
         case .restricted:
             // TODO: implement
@@ -98,13 +109,13 @@ class AudioEngine: AudioEngineProtocol {
     /// Stops observing for audio recording interruptions.
     private func stopListeningForAudioSessionInterruptions() {
         NotificationCenter.default.removeObserver(
-          self,
-          name: AVAudioSession.interruptionNotification,
-          object: nil)
+            self,
+            name: AVAudioSession.interruptionNotification,
+            object: nil)
         NotificationCenter.default.removeObserver(
-          self,
-          name: AVAudioSession.mediaServicesWereLostNotification,
-          object: nil)
+            self,
+            name: AVAudioSession.mediaServicesWereLostNotification,
+            object: nil)
     }
 
     /// Handles notifications the system emits for audio interruptions.
@@ -114,7 +125,7 @@ class AudioEngine: AudioEngineProtocol {
     ///
     /// - Parameter notification: A notification the system emits that indicates an interruption.
     @objc
-    private func handleAudioSessionInterruption(_ notification: Notification) {
+    func handleAudioSessionInterruption(_ notification: Notification) {
         let errorStr = notification.description
         let error = AudioEngineError.audioStreamInterrupted(errorStr)
         subject.send(completion: .failure(error))
@@ -123,26 +134,66 @@ class AudioEngine: AudioEngineProtocol {
         stopListeningForAudioSessionInterruptions()
     }
 
-    // Inject dependencies into this function
     public func startRecording() throws {
         stopRecording()
 
         do {
             try startAudioSession()
             startListeningForAudioSessionInterruptions()
-//            try ensureMicrophoneAccess() // TODO: maybe call this before calling function?
+            //            try ensureMicrophoneAccess() // TODO: maybe call this before calling function?
+
+            initAudioFiles()
 
             audioEngine = AVAudioEngine()
-            audioEngine?.inputNode.installTap(onBus: busIndex,
-                                             bufferSize: bufferSize,
-                                             format: audioFormat) { [weak subject] buffer, time in
-                subject?.send((buffer, time))
-            }
+            startAudioEngineTaps()
 
             try audioEngine?.start()
         } catch {
-//            self.subject = nil
             // TODO: handle
+        }
+    }
+
+    func startAudioEngineTaps() {
+        let tapsPerAudioFileOverwrite = numBuffersInMaxAudioFileLength / 2
+
+        audioEngine?.inputNode.installTap(onBus: busIndex,
+                                          bufferSize: bufferSize,
+                                          format: audioFormat) { [weak subject] buffer, time in
+
+            subject?.send((buffer, time)) // Send for analysis/classification
+
+            do {
+                if self.numBuffersRecorded <= tapsPerAudioFileOverwrite {
+                    try self.recordedAudioFile1?.write(from: buffer)
+                    self.numBuffersRecorded += 1
+                    return
+                }
+
+                let audioFileNeedsOverwrite = (self.numBuffersRecorded % tapsPerAudioFileOverwrite == (tapsPerAudioFileOverwrite - 1)) && (self.numBuffersRecorded > tapsPerAudioFileOverwrite)
+                if audioFileNeedsOverwrite {
+                    let isEven = (self.numBuffersRecorded / tapsPerAudioFileOverwrite).isMultiple(of: 2)
+                    if isEven {
+                        try self.overwriteAudioFileIfNotNil(&self.recordedAudioFile2)
+                        try self.recordedAudioFile1?.write(from: buffer)
+                    } else {
+                        try self.overwriteAudioFileIfNotNil(&self.recordedAudioFile1)
+                        try self.recordedAudioFile2?.write(from: buffer)
+                    }
+                } else {
+                    try self.recordedAudioFile1?.write(from: buffer)
+                    try self.recordedAudioFile2?.write(from: buffer)
+                }
+                self.numBuffersRecorded += 1
+            } catch {
+
+            }
+        }
+    }
+
+    func overwriteAudioFileIfNotNil(_ audioFile: inout AVAudioFile?) throws {
+        if let url = audioFile?.url {
+            audioFile = nil
+            audioFile = try AVAudioFile(forWriting: url, settings: audioFormat.settings)
         }
     }
 
@@ -150,10 +201,28 @@ class AudioEngine: AudioEngineProtocol {
         audioEngine?.stop()
         audioEngine?.inputNode.removeTap(onBus: busIndex)
         audioEngine = nil
-        // TODO: set audioEngine to nil, and maybe busIndex too?
         stopAudioSession()
 
+        recordedAudioFile1 = nil
+        recordedAudioFile2 = nil
+        numBuffersRecorded = 0
     }
 
-
+    func initAudioFiles() {
+        let randomID1 = UUID().uuidString
+        let randomID2 = UUID().uuidString
+        print("randomNum: \(randomID1), randomNum2: \(randomID2)")
+        guard let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return
+        }
+        let fileURL1 = dir.appending(component: randomID1 + ".caf")
+        let fileURL2 = dir.appending(component: randomID2 + ".caf")
+        do {
+            self.recordedAudioFile1 = try AVAudioFile(forWriting: fileURL1, settings: audioFormat.settings)
+            self.recordedAudioFile2 = try AVAudioFile(forWriting: fileURL2, settings: audioFormat.settings)
+            print("tmpFileUrl", fileURL1)
+        } catch {
+            // TODO: handle
+            print(AudioEngineError.audioFileInitializationError(error).localizedDescription)
+        }
+    }
 }
