@@ -18,3 +18,27 @@ protocol AudioEngineProtocol {
     func startRecording() throws
     func stopRecording()
 }
+
+struct AudioRecordingProperties {
+    var node: AVAudioNode
+    let busIndex: AVAudioNodeBus
+    let bufferSize: AVAudioFrameCount
+    var audioFormat: AVAudioFormat
+    let maxAudioFileLengthInSeconds: TimeInterval
+    var numBuffersInMaxAudioFileLength: Int {
+        let buffersPerSecond = Int((audioFormat.sampleRate / Double(bufferSize)).rounded())
+        return buffersPerSecond * Int(maxAudioFileLengthInSeconds)
+    }
+
+    init(node: AVAudioNode,
+         busIndex: AVAudioNodeBus,
+         bufferSize: AVAudioFrameCount,
+         maxAudioFileLengthInSeconds: TimeInterval) {
+        self.node = node
+        self.busIndex = busIndex
+        self.bufferSize = bufferSize
+        self.audioFormat = node.outputFormat(forBus: busIndex)
+        self.maxAudioFileLengthInSeconds = maxAudioFileLengthInSeconds
+    }
+}
+
