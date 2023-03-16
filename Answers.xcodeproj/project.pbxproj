@@ -30,8 +30,6 @@
 		72FF450029ACCF8F00E6987B /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF44FF29ACCF8F00E6987B /* FirebaseCrashlytics */; };
 		72FF450229ACCF8F00E6987B /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF450129ACCF8F00E6987B /* FirebaseDatabase */; };
 		72FF450429ACCF8F00E6987B /* FirebaseDatabaseSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF450329ACCF8F00E6987B /* FirebaseDatabaseSwift */; };
-		72FF450629ACCF8F00E6987B /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF450529ACCF8F00E6987B /* FirebaseFirestore */; };
-		72FF450829ACCF8F00E6987B /* FirebaseFirestoreSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 72FF450729ACCF8F00E6987B /* FirebaseFirestoreSwift */; };
 		72FF450A29ACD05800E6987B /* AnswersAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72FF450929ACD05800E6987B /* AnswersAppDelegate.swift */; };
 		72FF450C29ACD30E00E6987B /* DependenciesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72FF450B29ACD30E00E6987B /* DependenciesManager.swift */; };
 /* End PBXBuildFile section */
@@ -67,9 +65,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				72FF450829ACCF8F00E6987B /* FirebaseFirestoreSwift in Frameworks */,
 				72FF450429ACCF8F00E6987B /* FirebaseDatabaseSwift in Frameworks */,
-				72FF450629ACCF8F00E6987B /* FirebaseFirestore in Frameworks */,
 				72FF450229ACCF8F00E6987B /* FirebaseDatabase in Frameworks */,
 				72FF450029ACCF8F00E6987B /* FirebaseCrashlytics in Frameworks */,
 				7279BDE029BB4B2500FA9610 /* FirebaseStorage in Frameworks */,
@@ -224,8 +220,6 @@
 				72FF44FF29ACCF8F00E6987B /* FirebaseCrashlytics */,
 				72FF450129ACCF8F00E6987B /* FirebaseDatabase */,
 				72FF450329ACCF8F00E6987B /* FirebaseDatabaseSwift */,
-				72FF450529ACCF8F00E6987B /* FirebaseFirestore */,
-				72FF450729ACCF8F00E6987B /* FirebaseFirestoreSwift */,
 				7279BDDF29BB4B2500FA9610 /* FirebaseStorage */,
 			);
 			productName = Answers;
@@ -540,16 +534,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 72FF44FE29ACCF8F00E6987B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseDatabaseSwift;
-		};
-		72FF450529ACCF8F00E6987B /* FirebaseFirestore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 72FF44FE29ACCF8F00E6987B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseFirestore;
-		};
-		72FF450729ACCF8F00E6987B /* FirebaseFirestoreSwift */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 72FF44FE29ACCF8F00E6987B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseFirestoreSwift;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
