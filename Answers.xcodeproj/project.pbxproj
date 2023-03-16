@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		72099C6E29C31B3200FC99CD /* AudioRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72099C6D29C31B3200FC99CD /* AudioRecorder.swift */; };
 		7240201C29B75862002DAEAC /* CommonTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7240201B29B75862002DAEAC /* CommonTypes.swift */; };
 		7279BDE029BB4B2500FA9610 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 7279BDDF29BB4B2500FA9610 /* FirebaseStorage */; };
 		728A1F7A29AB49A60087F2F9 /* ClassificationWindowData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728A1F7929AB49A60087F2F9 /* ClassificationWindowData.swift */; };
@@ -36,6 +37,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		72099C6D29C31B3200FC99CD /* AudioRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorder.swift; sourceTree = "<group>"; };
 		7229D4EE29AE12DC006FF768 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7240201B29B75862002DAEAC /* CommonTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonTypes.swift; sourceTree = "<group>"; };
 		728A1F7929AB49A60087F2F9 /* ClassificationWindowData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassificationWindowData.swift; sourceTree = "<group>"; };
@@ -89,6 +91,7 @@
 			children = (
 				72B41F3429A8CC41007F29BA /* AudioEngine.swift */,
 				72B41F3629A8F95C007F29BA /* AudioEngineError.swift */,
+				72099C6D29C31B3200FC99CD /* AudioRecorder.swift */,
 				72D12CA129BDAC03000C12F7 /* AudioTypes.swift */,
 			);
 			path = Audio;
@@ -283,6 +286,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				72099C6E29C31B3200FC99CD /* AudioRecorder.swift in Sources */,
 				72F30B5229AF74FF00C22AD6 /* FirebaseController.swift in Sources */,
 				72B41F3529A8CC42007F29BA /* AudioEngine.swift in Sources */,
 				72FF450A29ACD05800E6987B /* AnswersAppDelegate.swift in Sources */,
