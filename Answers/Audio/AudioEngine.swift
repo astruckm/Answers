@@ -19,6 +19,7 @@ class AudioEngine: AudioEngineProtocol {
     var recordedAudioFile2: AVAudioFile?
     var subject: PassthroughSubject<AudioTap, AudioEngineError>
     let recorder: AudioRecorder
+    let player = AVAudioPlayerNode()
 
     init(subject: PassthroughSubject<AudioTap, AudioEngineError>,
          audioEngine: AVAudioEngine = AVAudioEngine(),
@@ -39,14 +40,46 @@ class AudioEngine: AudioEngineProtocol {
                                                            maxAudioFileLengthInSeconds: maxAudioFileLengthInSeconds)
         self.recorder = AudioRecorder(properties: recordingProperties,
                                       subject: self.subject)
+        setupAudio()
+    }
+
+    func setupAudio() {
+        try? startAudioSession()
+
+        guard let fileURL = Bundle.main.url(forResource: "Chord1", withExtension: "m4a") else { return }
+        guard let audioFile = try? AVAudioFile(forReading: fileURL) else { return }
+        audioEngine?.attach(player)
+        audioEngine?.connect(player, to: audioEngine!.mainMixerNode, format: audioFile.processingFormat)
+    
+    }
+
+    func play() {
+        if player.isPlaying {
+            player.stop()
+        }
+
+        guard let fileURL = Bundle.main.url(forResource: "Chord1", withExtension: "m4a") else { return }
+        guard let audioFile = try? AVAudioFile(forReading: fileURL) else { return }
+        player.scheduleFile(audioFile, at: nil) {
+            print("audioFile completed playing")
+            try! self.recorder.startRecording()
+        }
+
+        recorder.stopRecording()
+
+        if !(audioEngine?.isRunning ?? false) {
+            try! audioEngine?.start()
+        }
+
+        player.play()
     }
 
     private func startAudioSession() throws {
         try stopAudioSession()
         do {
-            try session.setCategory(.playAndRecord,
+            try session.setCategory(.multiRoute,
                                     mode: .default,
-                                    options: [.allowAirPlay, .allowBluetooth, .allowBluetoothA2DP])
+                                    options: [/*.allowAirPlay, .allowBluetooth, .allowBluetoothA2DP*/])
             try session.setActive(true)
             startListeningForAudioSessionInterruptions()
         } catch {
@@ -128,9 +161,7 @@ class AudioEngine: AudioEngineProtocol {
     }
 
     public func startRecording() throws {
-        try startAudioSession()
         //            try ensureMicrophoneAccess() // TODO: maybe call this before calling function?
-
         try audioEngine?.start()
         try recorder.startRecording()
     }
@@ -138,7 +169,6 @@ class AudioEngine: AudioEngineProtocol {
     public func stopRecording() {
         audioEngine?.stop()
         recorder.stopRecording()
-        try? stopAudioSession()
     }
 
 }
