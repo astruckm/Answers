@@ -53,12 +53,11 @@ class AudioEngine: AudioEngineProtocol {
     
     }
 
-    func play() {
+    func play(fileURL: URL) {
         if player.isPlaying {
             player.stop()
         }
 
-        guard let fileURL = Bundle.main.url(forResource: "Chord1", withExtension: "m4a") else { return }
         guard let audioFile = try? AVAudioFile(forReading: fileURL) else { return }
         player.scheduleFile(audioFile, at: nil) {
             print("audioFile completed playing")

@@ -17,7 +17,7 @@ protocol AudioEngineProtocol {
     var recordedAudioFile2: AVAudioFile? { get set }
     func startRecording() throws
     func stopRecording()
-    func play()
+    func play(fileURL: URL)
 }
 
 struct AudioRecordingProperties {

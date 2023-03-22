@@ -19,12 +19,18 @@
 		7292BD8B29AA2BD40020A324 /* AnswerRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7292BD8A29AA2BD40020A324 /* AnswerRootView.swift */; };
 		7292BD8D29AA2C3E0020A324 /* AnswerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7292BD8C29AA2C3E0020A324 /* AnswerViewModel.swift */; };
 		7292BD9029AA339D0020A324 /* UguisuRecognizer.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 7292BD8F29AA339D0020A324 /* UguisuRecognizer.mlmodel */; };
-		729B174329C46FFD000A189C /* Chord1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7225F9E029C4694200D0E333 /* Chord1.m4a */; };
 		72B41F2729A8C7B1007F29BA /* AnswersApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F2629A8C7B1007F29BA /* AnswersApp.swift */; };
 		72B41F2B29A8C7B3007F29BA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 72B41F2A29A8C7B3007F29BA /* Assets.xcassets */; };
 		72B41F2E29A8C7B3007F29BA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */; };
 		72B41F3529A8CC42007F29BA /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F3429A8CC41007F29BA /* AudioEngine.swift */; };
 		72B41F3729A8F95C007F29BA /* AudioEngineError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B41F3629A8F95C007F29BA /* AudioEngineError.swift */; };
+		72B6710929CAE3E8004A9ECA /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B6710829CAE3E8004A9ECA /* Constants.swift */; };
+		72B6711429CAFFF5004A9ECA /* Chord3-[0,1,2,5].m4a in Resources */ = {isa = PBXBuildFile; fileRef = 72B6710E29CAFFF4004A9ECA /* Chord3-[0,1,2,5].m4a */; };
+		72B6711629CAFFF5004A9ECA /* Chord4-2ndsCluster.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 72B6711029CAFFF5004A9ECA /* Chord4-2ndsCluster.m4a */; };
+		72B6711729CAFFF5004A9ECA /* Chord5-NostagicMids.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 72B6711129CAFFF5004A9ECA /* Chord5-NostagicMids.m4a */; };
+		72B6711829CAFFF5004A9ECA /* Chord2-Stack4ths.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 72B6711229CAFFF5004A9ECA /* Chord2-Stack4ths.m4a */; };
+		72B6711929CAFFF5004A9ECA /* Chord1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 72B6711329CAFFF5004A9ECA /* Chord1.m4a */; };
+		72B6711D29CB151A004A9ECA /* Chord6-CelestialSharpSus.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 72B6711C29CB151A004A9ECA /* Chord6-CelestialSharpSus.m4a */; };
 		72D12CA229BDAC03000C12F7 /* AudioTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D12CA129BDAC03000C12F7 /* AudioTypes.swift */; };
 		72F30B5229AF74FF00C22AD6 /* FirebaseController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72F30B5129AF74FF00C22AD6 /* FirebaseController.swift */; };
 		72FF44FD29ACA46800E6987B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 72FF44FC29ACA46800E6987B /* GoogleService-Info.plist */; };
@@ -37,7 +43,6 @@
 
 /* Begin PBXFileReference section */
 		72099C6D29C31B3200FC99CD /* AudioRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorder.swift; sourceTree = "<group>"; };
-		7225F9E029C4694200D0E333 /* Chord1.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = Chord1.m4a; sourceTree = "<group>"; };
 		7229D4EE29AE12DC006FF768 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7240201B29B75862002DAEAC /* CommonTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonTypes.swift; sourceTree = "<group>"; };
 		728A1F7929AB49A60087F2F9 /* ClassificationWindowData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassificationWindowData.swift; sourceTree = "<group>"; };
@@ -55,6 +60,13 @@
 		72B41F2D29A8C7B3007F29BA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		72B41F3429A8CC41007F29BA /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
 		72B41F3629A8F95C007F29BA /* AudioEngineError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngineError.swift; sourceTree = "<group>"; };
+		72B6710829CAE3E8004A9ECA /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		72B6710E29CAFFF4004A9ECA /* Chord3-[0,1,2,5].m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Chord3-[0,1,2,5].m4a"; sourceTree = "<group>"; };
+		72B6711029CAFFF5004A9ECA /* Chord4-2ndsCluster.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Chord4-2ndsCluster.m4a"; sourceTree = "<group>"; };
+		72B6711129CAFFF5004A9ECA /* Chord5-NostagicMids.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Chord5-NostagicMids.m4a"; sourceTree = "<group>"; };
+		72B6711229CAFFF5004A9ECA /* Chord2-Stack4ths.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Chord2-Stack4ths.m4a"; sourceTree = "<group>"; };
+		72B6711329CAFFF5004A9ECA /* Chord1.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = Chord1.m4a; sourceTree = "<group>"; };
+		72B6711C29CB151A004A9ECA /* Chord6-CelestialSharpSus.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Chord6-CelestialSharpSus.m4a"; sourceTree = "<group>"; };
 		72D12CA129BDAC03000C12F7 /* AudioTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioTypes.swift; sourceTree = "<group>"; };
 		72F30B5129AF74FF00C22AD6 /* FirebaseController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseController.swift; sourceTree = "<group>"; };
 		72FF44FC29ACA46800E6987B /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
@@ -80,7 +92,12 @@
 		7225F9DF29C4692C00D0E333 /* AudioFiles */ = {
 			isa = PBXGroup;
 			children = (
-				7225F9E029C4694200D0E333 /* Chord1.m4a */,
+				72B6711329CAFFF5004A9ECA /* Chord1.m4a */,
+				72B6711229CAFFF5004A9ECA /* Chord2-Stack4ths.m4a */,
+				72B6710E29CAFFF4004A9ECA /* Chord3-[0,1,2,5].m4a */,
+				72B6711029CAFFF5004A9ECA /* Chord4-2ndsCluster.m4a */,
+				72B6711129CAFFF5004A9ECA /* Chord5-NostagicMids.m4a */,
+				72B6711C29CB151A004A9ECA /* Chord6-CelestialSharpSus.m4a */,
 			);
 			path = AudioFiles;
 			sourceTree = "<group>";
@@ -139,6 +156,7 @@
 			children = (
 				7292BD8629A9AC960020A324 /* CustomDispatchQueues.swift */,
 				7240201B29B75862002DAEAC /* CommonTypes.swift */,
+				72B6710829CAE3E8004A9ECA /* Constants.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -278,10 +296,15 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				72B6711429CAFFF5004A9ECA /* Chord3-[0,1,2,5].m4a in Resources */,
 				72B41F2E29A8C7B3007F29BA /* Preview Assets.xcassets in Resources */,
+				72B6711D29CB151A004A9ECA /* Chord6-CelestialSharpSus.m4a in Resources */,
 				72B41F2B29A8C7B3007F29BA /* Assets.xcassets in Resources */,
+				72B6711829CAFFF5004A9ECA /* Chord2-Stack4ths.m4a in Resources */,
+				72B6711729CAFFF5004A9ECA /* Chord5-NostagicMids.m4a in Resources */,
+				72B6711929CAFFF5004A9ECA /* Chord1.m4a in Resources */,
+				72B6711629CAFFF5004A9ECA /* Chord4-2ndsCluster.m4a in Resources */,
 				72FF44FD29ACA46800E6987B /* GoogleService-Info.plist in Resources */,
-				729B174329C46FFD000A189C /* Chord1.m4a in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -293,6 +316,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				72099C6E29C31B3200FC99CD /* AudioRecorder.swift in Sources */,
+				72B6710929CAE3E8004A9ECA /* Constants.swift in Sources */,
 				72F30B5229AF74FF00C22AD6 /* FirebaseController.swift in Sources */,
 				72B41F3529A8CC42007F29BA /* AudioEngine.swift in Sources */,
 				72FF450A29ACD05800E6987B /* AnswersAppDelegate.swift in Sources */,
