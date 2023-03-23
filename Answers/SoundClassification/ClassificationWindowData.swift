@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// Takes in data for the confidence value of a classification window and several other confidence threshold and pieces of window data to determine whether a target sound is detected or not
 struct ClassificationWindowData {
     /// The confidence score of the current window
     let currentConfidence: Double
@@ -23,9 +24,9 @@ struct ClassificationWindowData {
     /// Whether the classification ID is detected
     var isDetected: Bool = false
 
-    /// The initializer for starting a new sequence of detections
+    /// The initializer for starting a new sequence of classification observations
     /// - Parameters:
-    ///   - currentConfidence:
+    ///   - currentConfidence: Confidence score of the current window
     ///   - guaranteedPresenceThreshold: The confidence threshold at or above which detection is assumed present
     ///   - presenceThreshold: The confidence threshold at or above which detection could be present
     ///   - absenceThreshold: The confidence threshold below which detection cannot be present
@@ -38,19 +39,27 @@ struct ClassificationWindowData {
          numWindowsSinceLastDetection: Int? = nil,
          minWindowsBetweenDetections: Int = 7) {
 
-        self.currentConfidence = currentConfidence
-        self.guaranteedPresenceThreshold = guaranteedPresenceThreshold
-        self.presenceThreshold = presenceThreshold
-        self.absenceThreshold = absenceThreshold
+        func normalized(_ parameterValue: Double) -> Double {
+            max(min(parameterValue, 1.0), 0.0)
+        }
+
+        self.currentConfidence = normalized(currentConfidence)
+        self.guaranteedPresenceThreshold = normalized(guaranteedPresenceThreshold)
+        self.presenceThreshold = normalized(presenceThreshold)
+        self.absenceThreshold = normalized(absenceThreshold)
         self.numWindowsSinceLastDetection = numWindowsSinceLastDetection
         self.minWindowsBetweenDetections = minWindowsBetweenDetections
         self.isDetected = (currentConfidence >= guaranteedPresenceThreshold)
     }
 
+    /// The initializer for continuing a sequence of classification observations
+    /// - Parameters:
+    ///   - prevData: The previously created ClassificationWindowData
+    ///   - currentConfidence: The new confidence score
     init(advancedFrom prevData: ClassificationWindowData,
          currentConfidence: Double) {
 
-        self.currentConfidence = currentConfidence
+        self.currentConfidence = max(min(currentConfidence, 1.0), 0.0)
         self.guaranteedPresenceThreshold = prevData.guaranteedPresenceThreshold
         self.presenceThreshold = prevData.presenceThreshold
         self.absenceThreshold = prevData.absenceThreshold
@@ -64,7 +73,7 @@ struct ClassificationWindowData {
             self.numWindowsSinceLastDetection = nil
         }
 
-        self.isDetected = getIsDetected(currentConfidence: currentConfidence, previousConfidence: prevData.currentConfidence)
+        self.isDetected = getIsDetected(currentConfidence: self.currentConfidence, previousConfidence: prevData.currentConfidence)
     }
 
 
