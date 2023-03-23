@@ -15,8 +15,8 @@ class AudioEngine: AudioEngineProtocol {
     var audioEngine: AVAudioEngine?
     let bufferSize: AVAudioFrameCount
     var audioFormat: AVAudioFormat
-    var recordedAudioFile1: AVAudioFile?
-    var recordedAudioFile2: AVAudioFile?
+    var recordedAudioFile1: AVAudioFile? { recorder.recordedAudioFile1 }
+    var recordedAudioFile2: AVAudioFile? { recorder.recordedAudioFile2 }
     var subject: PassthroughSubject<AudioTap, AudioEngineError>
     let recorder: AudioRecorder
     let player = AVAudioPlayerNode()

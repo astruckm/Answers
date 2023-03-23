@@ -13,8 +13,8 @@ typealias AudioTap = (buffer: AVAudioPCMBuffer, time: AVAudioTime)
 protocol AudioEngineProtocol {
     var bufferSize: AVAudioFrameCount { get }
     var audioFormat: AVAudioFormat { get }
-    var recordedAudioFile1: AVAudioFile? { get set }
-    var recordedAudioFile2: AVAudioFile? { get set }
+    var recordedAudioFile1: AVAudioFile? { get }
+    var recordedAudioFile2: AVAudioFile? { get }
     func startRecording() throws
     func stopRecording()
     func play(fileURL: URL)

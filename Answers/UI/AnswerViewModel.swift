@@ -57,7 +57,7 @@ class AnswerViewModel: ObservableObject {
 
                     let audioFile1 = self.audioAnalysis?.audioRecorder.recordedAudioFile1
                     let audioFile2 = self.audioAnalysis?.audioRecorder.recordedAudioFile2
-                    let audioFile1Length = audioFile1?.framePosition ?? 0 // Use this a proxy for length (since length property can be expensive)
+                    let audioFile1Length = audioFile1?.framePosition ?? 0 // Use this as a proxy for length (since length property can be expensive)
                     let audioFile2Length = audioFile2?.framePosition ?? 0
                     let audioFile = audioFile1Length > audioFile2Length ? audioFile1 : audioFile2 // Only send longest one since it will have all the audio the shorter one has
                     Task {
