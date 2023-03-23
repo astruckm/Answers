@@ -42,6 +42,13 @@ struct AnswerView: View {
                     startStopAudioImg
                 }
                 .buttonStyle(.plain)
+
+                Button {
+                    viewModel.playSound()
+                } label: {
+                    Image(systemName: "play.fill")
+                }
+
             }
     }
 }

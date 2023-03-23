@@ -8,21 +8,29 @@
 import Foundation
 
 struct ClassificationWindowData {
+    /// The confidence score of the current window
     let currentConfidence: Double
-
     /// The confidence threshold at or above which detection is assumed present
-    let guaranteedPresenceThreshold: Double // default is 0.99
-    /// The confidence threshold at or above which detection could be present
-    let presenceThreshold: Double // default is 0.95
-    /// The confidence threshold below which detection cannot be present
-    let absenceThreshold: Double // default is 0.5
-
-    let minWindowsBetweenDetections: Int // Default is 7 (1.5s per window, 0.5 overlap-- > 5 seconds)--maybe this should be defined outside of this object
-
+    let guaranteedPresenceThreshold: Double
+    /// The confidence threshold at or above which detection could be present, default is 0.99
+    let presenceThreshold: Double
+    /// The confidence threshold below which detection cannot be present, default is 0.95
+    let absenceThreshold: Double
+    /// Number of windows since a window had the isDetected state, default is 0.5
     let numWindowsSinceLastDetection: Int?
-
+    /// The minimum number of windows allowed from one detection to the next
+    let minWindowsBetweenDetections: Int
+    /// Whether the classification ID is detected
     var isDetected: Bool = false
 
+    /// The initializer for starting a new sequence of detections
+    /// - Parameters:
+    ///   - currentConfidence:
+    ///   - guaranteedPresenceThreshold: The confidence threshold at or above which detection is assumed present
+    ///   - presenceThreshold: The confidence threshold at or above which detection could be present
+    ///   - absenceThreshold: The confidence threshold below which detection cannot be present
+    ///   - numWindowsSinceLastDetection: Number of windows since a window had the isDetected state
+    ///   - minWindowsBetweenDetections: The minimum number of windows allowed from one detection to the next
     init(currentConfidence: Double,
          guaranteedPresenceThreshold: Double = 0.99,
          presenceThreshold: Double = 0.95,
@@ -34,8 +42,9 @@ struct ClassificationWindowData {
         self.guaranteedPresenceThreshold = guaranteedPresenceThreshold
         self.presenceThreshold = presenceThreshold
         self.absenceThreshold = absenceThreshold
-        self.minWindowsBetweenDetections = minWindowsBetweenDetections
         self.numWindowsSinceLastDetection = numWindowsSinceLastDetection
+        self.minWindowsBetweenDetections = minWindowsBetweenDetections
+        self.isDetected = (currentConfidence >= guaranteedPresenceThreshold)
     }
 
     init(advancedFrom prevData: ClassificationWindowData,

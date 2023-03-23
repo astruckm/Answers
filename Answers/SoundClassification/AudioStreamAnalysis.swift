@@ -21,7 +21,7 @@ class AudioStreamAnalysis {
 
     var subs: Set<AnyCancellable>
 
-//    @Published var classificationResults: [SNClassificationResult] = []
+    @Published var latestClassificationResult: SNClassificationResult?
 
     init(mlModel: MLModel,
          classificationResultsSubject: PassthroughSubject<SNClassificationResult, Error>) {
@@ -43,7 +43,7 @@ class AudioStreamAnalysis {
 
         try startRecordingAnalysis()
 
-//        receiveClassicationResults()
+        receiveClassicationResults()
     }
 
     func stop() {
@@ -81,11 +81,7 @@ class AudioStreamAnalysis {
                 }
             } receiveValue: { [weak self] result in
                 guard let self else { return }
-                let start = result.timeRange.start.seconds
-                let duration = result.timeRange.duration.seconds
-                print("result start: \(start), duration: \(duration)")
-                result.classifications.forEach { print("classification ID: \($0.identifier), confidence: \($0.confidence)") }
-//                self.classificationResults.append(result)
+                self.latestClassificationResult = result
             }
             .store(in: &subs)
     }
