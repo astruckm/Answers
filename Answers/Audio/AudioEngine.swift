@@ -53,7 +53,7 @@ class AudioEngine: AudioEngineProtocol {
     
     }
 
-    func play(fileURL: URL) {
+    func play(fileURL: URL, completion: @escaping () -> Void) {
         if player.isPlaying {
             player.stop()
         }
@@ -61,6 +61,7 @@ class AudioEngine: AudioEngineProtocol {
         guard let audioFile = try? AVAudioFile(forReading: fileURL) else { return }
         player.scheduleFile(audioFile, at: nil) {
             print("audioFile completed playing")
+            completion()
             try! self.recorder.startRecording()
         }
 

@@ -44,7 +44,7 @@ struct AnswerView: View {
                 .buttonStyle(.plain)
 
                 Button {
-                    viewModel.playSound()
+                    viewModel.playSound(completion: { self.viewModel.uploadAudio() })
                 } label: {
                     Image(systemName: "play.fill")
                 }

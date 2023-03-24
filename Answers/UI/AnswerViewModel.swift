@@ -49,26 +49,12 @@ class AnswerViewModel: ObservableObject {
                 {
                     self.showIsDetectedImg = true
 
-                    self.playSound()
+                    self.playSound {
+                        self.uploadAudio()
+                    }
 
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                         self.showIsDetectedImg = false
-                    }
-
-                    let audioFile1 = self.audioAnalysis?.audioRecorder.recordedAudioFile1
-                    let audioFile2 = self.audioAnalysis?.audioRecorder.recordedAudioFile2
-                    let audioFile1Length = audioFile1?.framePosition ?? 0 // Use this as a proxy for length (since length property can be expensive)
-                    let audioFile2Length = audioFile2?.framePosition ?? 0
-                    let audioFile = audioFile1Length > audioFile2Length ? audioFile1 : audioFile2 // Only send longest one since it will have all the audio the shorter one has
-                    Task {
-                        if let audioFile {
-                            do {
-                                let metadata = try await self.firebaseController?.uploadAudioFile(at: audioFile.url)
-                                print("metadata1: \(String(describing: metadata))")
-                            } catch {
-                                print("error uploading file 1: ", error.localizedDescription)
-                            }
-                        }
                     }
 
                 }
@@ -90,14 +76,33 @@ class AnswerViewModel: ObservableObject {
         }
     }
 
-    func playSound() {
+    func playSound(completion: @escaping () -> Void) {
         guard let audioFileURLs = Bundle.main.urls(forResourcesWithExtension: "m4a", subdirectory: nil) else { return }
         precondition(!audioFileURLs.isEmpty)
 
         let index = Int.random(in: 0..<audioFileURLs.count)
         let audioFileURL = audioFileURLs[index]
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            self.audioAnalysis?.audioRecorder.play(fileURL: audioFileURL)
+            self.audioAnalysis?.audioRecorder.play(fileURL: audioFileURL, completion: completion)
         }
     }
+
+    func uploadAudio() {
+        let audioFile1 = self.audioAnalysis?.audioRecorder.recordedAudioFile1
+        let audioFile2 = self.audioAnalysis?.audioRecorder.recordedAudioFile2
+        let audioFile1Length = audioFile1?.framePosition ?? 0 // Use this as a proxy for length (since length property can be expensive)
+        let audioFile2Length = audioFile2?.framePosition ?? 0
+        let audioFile = audioFile1Length > audioFile2Length ? audioFile1 : audioFile2 // Only send longest one since it will have all the audio the shorter one has
+        Task {
+            if let audioFile {
+                do {
+                    let metadata = try await self.firebaseController?.uploadAudioFile(at: audioFile.url)
+                    print("metadata1: \(String(describing: metadata))")
+                } catch {
+                    print("error uploading file 1: ", error.localizedDescription)
+                }
+            }
+        }
+    }
+
 }
