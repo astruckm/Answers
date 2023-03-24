@@ -106,8 +106,6 @@ class AudioRecorder {
 
     func stopRecording() {
         properties.node.removeTap(onBus: properties.busIndex)
-        recordedAudioFile1 = nil
-        recordedAudioFile2 = nil
         numBuffersRecorded = 0
         recordingErrors = []
     }
